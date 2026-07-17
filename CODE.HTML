@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>teenlancer | Learn, Grow & Earn Responsibly</title>
+
+  <!-- SEO & Responsive Tags -->
+  <meta name="description" content="teenlancer supports youth to gain real-world practical skills and earn responsibly through experiential learning without any upfront fees or investment.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------------------------------------------------------------
+       1. DESIGN SYSTEM VARIABLES
+    -------------------------------------------------------------------------- */
+    :root {
+      --bg-main: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      
+      --brand-primary: #4f46e5;
+      --brand-primary-hover: #4338ca;
+      --brand-secondary: #0ea5e9;
+      --brand-accent: #f59e0b;
+      --brand-dark: #0f172a;
+      
+      --status-info-bg: #eff6ff;
+      --status-info-border: #3b82f6;
+      --status-warn-bg: #fffbeb;
+      --status-warn-border: #d97706;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 40px rgba(79, 70, 229, 0.1);
+      
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* --------------------------------------------------------------------------
+       2. BASE STYLES & RESET
+    -------------------------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* --------------------------------------------------------------------------
+       3. UTILITY COMPONENTS
+    -------------------------------------------------------------------------- */
+    .section-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-header {
+      max-width: 650px;
+      margin-bottom: 48px;
+    }
+
+    .section-header h3 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--brand-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      background-color: #ffffff;
+      color: var(--brand-dark);
+      border-color: #ffffff;
+    }
+
+    /* --------------------------------------------------------------------------
+       4. HEADER NAVIGATION
+    -------------------------------------------------------------------------- */
+    header {
+      background-color: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: var(--brand-secondary);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover, nav a.active {
+      color: #ffffff;
+    }
+
+    /* --------------------------------------------------------------------------
+       5. HERO SECTION
+    -------------------------------------------------------------------------- */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 120px 24px 100px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(79,70,229,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--brand-secondary);
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #cbd5e1;
+      max-width: 685px;
+      margin: 0 auto 40px auto;
+      line-height: 1.6;
+    }
+
+    .hero p strong {
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    /* --------------------------------------------------------------------------
+       6. ABOUT / MISSION SECTION
+    -------------------------------------------------------------------------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .about-text p strong {
+      color: var(--text-main);
+    }
+
+    .about-notice {
+      background-color: var(--status-info-bg);
+      border-left: 4px solid var(--status-info-border);
+      padding: 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.95rem;
+      color: #1e40af;
+      font-weight: 500;
+    }
+
+    /* --------------------------------------------------------------------------
+       7. CARDS / CORE BENIFITS SECTION
+    -------------------------------------------------------------------------- */
+    .cards-section {
+      background-color: var(--bg-surface-alt);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-surface);
+      padding: 40px 32px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(15, 23, 42, 0.04);
+      transition: var(--transition-smooth);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(79, 70, 229, 0.08);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-primary);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 24px;
+    }
+
+    .feature-card h4 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 14px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       8. PARTNERS & METRICS INFO SECTION
+    -------------------------------------------------------------------------- */
+    .split-info-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+    }
+
+    .points-list {
+      margin-top: 24px;
+    }
+
+    .points-list li {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .points-list li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      background-color: rgba(14, 165, 233, 0.15);
+      border-radius: 50%;
+    }
+
+    .points-list li::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      background-color: var(--brand-secondary);
+      border-radius: 50%;
+    }
+
+    .meta-info-box {
+      background-color: var(--brand-dark);
+      color: #ffffff;
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .meta-info-box h4 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+    }
+
+    .meta-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .meta-label {
+      color: #94a3b8;
+    }
+
+    .meta-value {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* --------------------------------------------------------------------------
+       9. CONTACT & TRUST BLOCK
+    -------------------------------------------------------------------------- */
+    .contact-section {
+      background-color: #f1f5f9;
+      border-radius: var(--radius-lg);
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contact-details h4 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .contact-details p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-meta {
+      display: flex;
+      gap: 32px;
+    }
+
+    .contact-meta-block span {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .contact-meta-block a, .contact-meta-block p {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .disclaimer-card {
+      background-color: var(--status-warn-bg);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+      padding: 30px;
+      border-radius: var(--radius-md);
+    }
+
+    .disclaimer-card h5 {
+      color: #92400e;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .disclaimer-card p {
+      font-size: 0.9rem;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    /* --------------------------------------------------------------------------
+       10. FOOTER
+    -------------------------------------------------------------------------- */
+    footer {
+      background-color: var(--brand-dark);
+      color: #94a3b8;
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    footer p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* --------------------------------------------------------------------------
+       11. RESPONSIVE MEDIA QUERIES
+    -------------------------------------------------------------------------- */
+    @media (max-width: 960px) {
+      .about-grid, .split-info-grid, .contact-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .meta-info-box {
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero h2 {
+        font-size: 2.5rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .section-header h3 {
+        font-size: 1.8rem;
+      }
+      .contact-section {
+        padding: 32px 20px;
+      }
+      .contact-meta {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">teen<span>lancer.</span></a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="#about">Our Mission</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">Experiential Learning Ecosystem</div>
+      <h2>Learn Practical Skills, Earn Responsibly</h2>
+      <p>
+        Supporting young minds to scale beyond classroom theories and gather hands-on work exposure <strong>without upfront fees or hidden investments</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">Discover Our Mission</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Identity Section -->
+  <section class="section-container" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <h3>What We Actually Do</h3>
+        </div>
+        <p>
+          Unlike conventional recruitment portals, <strong>teenlancer is explicitly not a hiring agency or job placement entity</strong>. Our true focus anchors on practical, experience-driven learning methodologies.
+        </p>
+        <p>
+          We build strategic paths alongside transparent organizations to yield bite-sized, skill-building micro-tasks. This gives young adults an authentic baseline of dynamic workspace challenges.
+        </p>
+      </div>
+      <div>
+        <div class="about-notice">
+          <strong>Operational Paradigm:</strong> Every challenge, project, and program hosted here emphasizes experiential education. We aim to equip individuals with accountability and standard business ethics.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Pillars Section -->
+  <section class="section-container cards-section" style="max-width: 100%;">
+    <div class="section-container" style="padding: 0 24px;">
+      <div class="section-header">
+        <h3>How We Support Youth Growth</h3>
+        <p>A structured environment built tailored to real, foundational progression.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="feature-card">
+          <div class="card-icon">01</div>
+          <h4>Practical Learning</h4>
+          <p>Ditch rigid theoretical tracks. Build your portfolio working on active, situational, and realistic exercises.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon">02</div>
+          <h4>Zero Investment</h4>
+          <p>No paywalls, subscription fees, or hidden premium bundles. Access to our resources remains fundamentally free.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon">03</div>
+          <h4>Disciplined Earning</h4>
+          <p>Understand the dynamic baseline of financial responsibility, time management, and modern work execution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Roles & Platform Metrics -->
+  <section class="section-container">
+    <div class="split-info-grid">
+      <div>
+        <div class="section-header" style="margin-bottom: 20px;">
+          <h3>The Role of Partners & Brands</h3>
+        </div>
+        <p style="color: var(--text-muted); font-size: 1.05rem;">
+          Corporate stakeholders do not utilize teenlancer to source long-term internal employees. Instead, they act as active mentors providing task environments that empower young talent ecosystems.
+        </p>
+        <ul class="points-list">
+          <li>Fostering structural workforce readiness and skill adaptation.</li>
+          <li>Supporting sustainable, early-stage financial literacy frameworks.</li>
+          <li>Directly investing social utility capital back into empowering next-gen talent.</li>
+        </ul>
+      </div>
+
+      <div class="meta-info-box">
+        <h4>Platform Blueprint</h4>
+        <div class="meta-item">
+          <span class="meta-label">Platform Type</span>
+          <span class="meta-value">Experiential Learning Hub</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">User Cost</span>
+          <span class="meta-value">Completely Free ($0)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Primary Target</span>
+          <span class="meta-value">Skills & Work Literacy</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Placement Guarantee</span>
+          <span class="meta-value">None (Edu-Centric)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust, Support & Disclaimer Block -->
+  <section class="section-container" style="padding-top: 0;" id="contact">
+    <div class="contact-section">
+      <div class="contact-details">
+        <h4>Connect & Support</h4>
+        <p>Have questions regarding our operational model or want to get involved? Drop us an inquiry.</p>
+        <div class="contact-meta">
+          <div class="contact-meta-block">
+            <span>Corporate Communications</span>
+            <a href="mailto:support@teenlancer.com">support@teenlancer.com</a>
+          </div>
+          <div class="contact-meta-block">
+            <span>Expected SLA</span>
+            <p>Within 24–48 Hours</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-card">
+        <h5>Important Notice</h5>
+        <p>
+          teenlancer does not promise or guarantee permanent commercial employment, salaried placements, or static income tiers. The platform operates solely as a community educational instrument built on practical execution.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 teenlancer. Dedicated to fostering systemic youth development through balanced learning and applied earning.</p>
+  </footer>
+
+</body>
+</html>
+
+```
